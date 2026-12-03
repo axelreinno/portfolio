@@ -1,6 +1,6 @@
 #!/bin/sh
 # Checks that this machine has the shared foundation (CONTRIBUTING.md → Prerequisites).
-# `pnpm doctor` prints every check; `--quiet` prints only problems (used by the SessionStart hook).
+# `pnpm preflight` prints every check; `--quiet` prints only FAIL and warn lines (used by the SessionStart hook).
 # Exit 1 if a required check fails. Recommended checks only warn.
 
 cd "$(dirname "$0")/.." || exit 1
@@ -44,5 +44,5 @@ if gh auth status >/dev/null 2>&1; then ok "GitHub CLI signed in"; else warn "Gi
 if command -v claude >/dev/null 2>&1; then ok "Claude Code"; else warn "Claude Code not installed (agent harness in .claude/)" "https://docs.claude.com/en/docs/claude-code/setup"; fi
 if command -v jq >/dev/null 2>&1; then ok "jq (used by Claude Code hooks)"; else warn "jq missing: Claude Code hooks can't read the roadmap" "brew install jq"; fi
 
-$quiet || { [ "$failed" = 0 ] && echo "Foundation OK." || echo "Fix the FAIL lines above, then run pnpm doctor again."; }
+$quiet || { [ "$failed" = 0 ] && echo "Foundation OK." || echo "Fix the FAIL lines above, then run pnpm preflight again."; }
 exit "$failed"

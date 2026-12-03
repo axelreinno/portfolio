@@ -8,7 +8,7 @@ It is also a working example of an agent harness: rules in [AGENTS.md](AGENTS.md
 
 ```sh
 nvm use && corepack enable && pnpm install && pnpm exec playwright install chromium
-pnpm doctor    # checks this machine has the shared foundation
+pnpm preflight    # checks this machine has the shared foundation
 pnpm dev       # http://localhost:4321
 ```
 
@@ -16,13 +16,13 @@ Full setup, workflow and rules: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Commands
 
-| Command       | Runs                                                                |
-| ------------- | ------------------------------------------------------------------- |
-| `pnpm dev`    | dev server                                                          |
-| `pnpm doctor` | checks Node, pnpm, git hooks, Playwright, gh, Claude Code           |
-| `pnpm check`  | types · lint · format check · unit tests (also the pre-commit hook) |
-| `pnpm verify` | `check` + build + Playwright (app, axe a11y, SEO): the full gate    |
-| `pnpm format` | Prettier, including Tailwind class order                            |
+| Command          | Runs                                                                |
+| ---------------- | ------------------------------------------------------------------- |
+| `pnpm dev`       | dev server                                                          |
+| `pnpm preflight` | checks Node, pnpm, git hooks, Playwright, gh, Claude Code           |
+| `pnpm check`     | types · lint · format check · unit tests (also the pre-commit hook) |
+| `pnpm verify`    | `check` + build + Playwright (app, axe a11y, SEO): the full gate    |
+| `pnpm format`    | Prettier, including Tailwind class order                            |
 
 ## Docs
 

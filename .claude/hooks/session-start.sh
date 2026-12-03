@@ -16,10 +16,10 @@ if [ -f docs/roadmap.json ]; then
 fi
 
 # Foundation check (CONTRIBUTING.md): silent when fine, so it only costs context when something is off.
-problems=$(sh scripts/doctor.sh --quiet 2>&1)
+problems=$(sh scripts/preflight.sh --quiet 2>&1)
 if [ -n "$problems" ]; then
 	echo
-	echo "# Foundation problems (pnpm doctor), seen from this hook's shell"
+	echo "# Foundation problems (pnpm preflight), seen from this hook's shell"
 	echo "$problems"
 	echo "Node mismatch here usually means the Bash tool needs: . ~/.nvm/nvm.sh && nvm use"
 fi

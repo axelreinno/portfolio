@@ -1,6 +1,6 @@
 # Contributing
 
-Everyone who works on this repo, human or agent, works on the same foundation: the same tools and versions, the same gates and the same workflow. `pnpm doctor` checks the machine part of it. CI runs the same checks, so "works on my machine" and "works in CI" mean the same thing.
+Everyone who works on this repo, human or agent, works on the same foundation: the same tools and versions, the same gates and the same workflow. `pnpm preflight` checks the machine part of it. CI runs the same checks, so "works on my machine" and "works in CI" mean the same thing.
 
 Rules for the code itself (atomic design, motion, styling, SEO, tests) are in [AGENTS.md](AGENTS.md). Read it once; Claude Code loads it automatically.
 
@@ -24,7 +24,7 @@ corepack enable                          # or: npm i -g pnpm@<version in package
 pnpm install                             # also activates the git hooks
 pnpm exec playwright install chromium
 git config user.email "<address you want public in this repo>"   # repo-local, the repo is public
-pnpm doctor                              # must end with "Foundation OK."
+pnpm preflight                              # must end with "Foundation OK."
 pnpm verify                              # the full gate, must be green before you start
 ```
 
@@ -38,7 +38,7 @@ Open the folder in Claude Code and accept the prompts once:
   - Keep personal plugins (such as `ponytail`) to yourself. Shared behaviour belongs in `AGENTS.md`, a skill or a check, so every contributor gets it.
 - **MCP servers** (`.mcp.json`): `astro-docs`, `playwright`.
 - **What runs by itself**:
-  - every session starts with `docs/handoff.md`, the active roadmap item and any `pnpm doctor` problems;
+  - every session starts with `docs/handoff.md`, the active roadmap item and any `pnpm preflight` problems;
   - every edit is formatted and linted;
   - a turn can't end while `pnpm verify` is red.
 
@@ -51,7 +51,7 @@ Open the folder in Claude Code and accept the prompts once:
    - `pnpm verify` is green;
    - visual changes get a screenshot;
    - Claude Code users run the `reviewer` subagent.
-5. **PR**: CI runs commitlint, `pnpm verify`, `pnpm doctor` and the Lighthouse budget. Claude reviews it, and Cloudflare builds a preview at `https://<branch>-portfolio.axellreinno.workers.dev/` (slashes in the branch name become dashes).
+5. **PR**: CI runs commitlint, `pnpm verify`, `pnpm preflight` and the Lighthouse budget. Claude reviews it, and Cloudflare builds a preview at `https://<branch>-portfolio.axellreinno.workers.dev/` (slashes in the branch name become dashes).
 6. **Merge**: the owner merges once `verify` is green. Agents never merge.
 7. **Close the loop**:
    - set the roadmap item to `passing` only with evidence (commit, dated green run, URL, screenshot);

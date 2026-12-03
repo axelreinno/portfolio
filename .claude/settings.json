@@ -8,11 +8,11 @@
 			"Bash(pnpm test)",
 			"Bash(pnpm test:e2e)",
 			"Bash(pnpm build)",
+			"Bash(pnpm preflight)",
 			"Bash(git status:*)",
 			"Bash(git diff:*)",
 			"Bash(git log:*)",
-			"Bash(git show:*)",
-			"Bash(pnpm doctor)"
+			"Bash(git show:*)"
 		],
 		"ask": ["Edit(src/styles/global.css)", "Bash(git push:*)"],
 		"deny": [
@@ -25,18 +25,8 @@
 		]
 	},
 	"extraKnownMarketplaces": {
-		"svelte": {
-			"source": {
-				"source": "github",
-				"repo": "sveltejs/ai-tools"
-			}
-		},
-		"impeccable": {
-			"source": {
-				"source": "github",
-				"repo": "pbakaus/impeccable"
-			}
-		}
+		"svelte": { "source": { "source": "github", "repo": "sveltejs/ai-tools" } },
+		"impeccable": { "source": { "source": "github", "repo": "pbakaus/impeccable" } }
 	},
 	"enabledPlugins": {
 		"svelte@svelte": true,
@@ -47,34 +37,18 @@
 	"hooks": {
 		"SessionStart": [
 			{
-				"hooks": [
-					{
-						"type": "command",
-						"command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session-start.sh"
-					}
-				]
+				"hooks": [{ "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session-start.sh" }]
 			}
 		],
 		"PostToolUse": [
 			{
 				"matcher": "Edit|Write|MultiEdit",
-				"hooks": [
-					{
-						"type": "command",
-						"command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/format.sh"
-					}
-				]
+				"hooks": [{ "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/format.sh" }]
 			}
 		],
 		"Stop": [
 			{
-				"hooks": [
-					{
-						"type": "command",
-						"command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/verify.sh",
-						"timeout": 300
-					}
-				]
+				"hooks": [{ "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/verify.sh", "timeout": 300 }]
 			}
 		]
 	}
