@@ -37,6 +37,8 @@ jobs:
 
       - run: pnpm exec playwright install --with-deps chromium
 
+      - run: pnpm doctor # the same foundation CONTRIBUTING.md asks of every machine
+
       - run: pnpm verify
 
       - name: Lighthouse budget

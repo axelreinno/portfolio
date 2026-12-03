@@ -1,46 +1,31 @@
-# Astro Starter Kit: Basics
+# Portfolio
+
+Personal portfolio: Astro 7 (static) + Svelte 5 islands + Tailwind v4, with GSAP + Lenis motion. Live at https://portfolio.axellreinno.workers.dev/ (Cloudflare Workers, static assets).
+
+It is also a working example of an agent harness: rules in [AGENTS.md](AGENTS.md), hooks, skills and subagents in [.claude/](.claude/), and CI gates in [.github/workflows/](.github/workflows/).
+
+## Quick start
 
 ```sh
-pnpm create astro@latest -- --template basics
+nvm use && corepack enable && pnpm install && pnpm exec playwright install chromium
+pnpm doctor    # checks this machine has the shared foundation
+pnpm dev       # http://localhost:4321
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Full setup, workflow and rules: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## 🚀 Project Structure
+## Commands
 
-Inside of your Astro project, you'll see the following folders and files:
+| Command       | Runs                                                                |
+| ------------- | ------------------------------------------------------------------- |
+| `pnpm dev`    | dev server                                                          |
+| `pnpm doctor` | checks Node, pnpm, git hooks, Playwright, gh, Claude Code           |
+| `pnpm check`  | types · lint · format check · unit tests (also the pre-commit hook) |
+| `pnpm verify` | `check` + build + Playwright (app, axe a11y, SEO): the full gate    |
+| `pnpm format` | Prettier, including Tailwind class order                            |
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+## Docs
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `pnpm install`         | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- [docs/roadmap.json](docs/roadmap.json): what's done (with evidence) and what's next.
+- [docs/handoff.md](docs/handoff.md): state at the end of the last session.
+- [docs/agent-log.md](docs/agent-log.md): agent mistakes and the rules they became.

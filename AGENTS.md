@@ -13,11 +13,12 @@ Portfolio site: Astro 7 (static) + Svelte 5 islands + Tailwind v4. Design and mo
 
 ## Checks and harness
 
-| Command       | Runs                                                                      |
-| ------------- | ------------------------------------------------------------------------- |
-| `pnpm check`  | astro check (types) · eslint · prettier --check · vitest                  |
-| `pnpm verify` | `check` + production build + Playwright (app, axe a11y, SEO)              |
-| `pnpm format` | prettier --write (also sorts Tailwind classes, inside `cn()`/`cva()` too) |
+| Command       | Runs                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------ |
+| `pnpm check`  | astro check (types) · eslint · prettier --check · vitest                                   |
+| `pnpm verify` | `check` + production build + Playwright (app, axe a11y, SEO)                               |
+| `pnpm doctor` | machine has the shared foundation (Node, pnpm, git hooks, Playwright; gh, Claude Code, jq) |
+| `pnpm format` | prettier --write (also sorts Tailwind classes, inside `cn()`/`cva()` too)                  |
 
 ESLint enforces the atomic import direction, the motion boundary and bans raw hex colors (`eslint.config.js`); don't disable those rules to get past them, fix the code.
 
@@ -31,7 +32,9 @@ Enforced automatically:
 ## Agent tooling
 
 - **MCP** (`.mcp.json`): `astro-docs` (look up Astro APIs instead of guessing), `playwright` (open the running site, screenshot, click). Svelte MCP comes with the `svelte` plugin.
-- **Skills** (`.claude/skills/`): `new-section`, `add-animation` (project-specific; they win over generic ones), and `gsap-core`, `gsap-scrolltrigger`, `gsap-performance` (vendored from greensock/gsap-skills).
+- **Setup**: [CONTRIBUTING.md](CONTRIBUTING.md) is the shared foundation (tools, versions, workflow). `pnpm doctor` checks a machine against it; the SessionStart hook shows its problems.
+- **Plugins** (`.claude/settings.json`, same for everyone): `svelte`, `impeccable` (design work: `critique`, `audit`, `animate`, `polish`; this site is its "Experience" mode, and `AGENTS.md` wins where they differ). `taste-skill` and `postman` are off here: taste-skill bans scroll reveals, which this site is built on.
+- **Skills** (`.claude/skills/`): `new-section`, `add-animation`, `fix-failing-test` (project-specific; they win over generic ones), and `gsap-core`, `gsap-scrolltrigger`, `gsap-performance` (vendored from greensock/gsap-skills).
 - **Subagents** (`.claude/agents/`): `reviewer` (read-only; labels `issue:` / `suggestion:` / `nit:`) before committing, `test-writer` (may only write tests). Svelte files go to the plugin's `svelte-file-editor`.
 - **Agent log**: when an agent makes a mistake worth remembering, add it to `docs/agent-log.md`; a repeat becomes a rule, skill step or check.
 
