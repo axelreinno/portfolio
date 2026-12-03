@@ -4,7 +4,17 @@ Mistakes and surprises from working with coding agents on this repo. Each entry 
 
 Format: date · what happened · fix · where it now lives.
 
-## 2026-12-03
+## 2026-12-03 (GitHub + CI, late evening)
+
+- **Plan assumed branch protection works on a private repo.** GitHub Free only protects public repos (API 403). → Repo made public; checked by calling the API, not by assuming.
+- **Work email in commits.** Global `~/.gitconfig` held the work address; the public history would have exposed it, including as _committer_ of the Astro bot's root commit. → Repo-local `user.email`, history rewritten once before anyone cloned. Check `git log --format='%ae %ce'` before making a repo public.
+- **Fine-grained PAT had no access to the new repo** and, via `gh auth setup-git`, also broke plain `git` with a 403. → Token edited to include the repo.
+- **`/install-github-app` didn't finish**: no secret, app not granted to the repo. The workflow failed with "Claude Code is not installed on this repository". → Verify with `gh secret list` and the action log; don't trust the installer's success.
+- **Secret leaked through the IDE selection.** The token, left selected in an untitled editor tab, was sent into the chat context. → Paste secrets only into hidden prompts (`gh secret set`); never leave them selected in the editor.
+- **Pre-commit passed a real bug** (second `<h1>`): the fast local gate has no Playwright. CI caught it. That's the design, not a gap.
+- **Secret "set" but not changed.** After rotation the review still failed (2 s, $0 usage = rejected token): `gh secret list` showed the old timestamp, so the new token had gone elsewhere. → After `gh secret set`, check the timestamp changed; pass `-R owner/repo` explicitly.
+
+## 2026-12-03 (harness setup)
 
 - **Plan proposed a skill that "initialises Lenis".** Lenis + ScrollTrigger are already set up once in `Layout.astro`; a skill teaching init would have produced a second instance fighting the first. → Skill `add-animation` says the opposite, and ESLint bans `gsap`/`lenis` imports outside `Layout.astro`.
 - **Plan proposed a Stop hook running only `astro check`.** The existing Stop hook already runs the full `pnpm verify`; the "upgrade" was a downgrade. → Lesson: read the harness before changing it.
