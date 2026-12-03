@@ -8,6 +8,7 @@
 			"Bash(pnpm test)",
 			"Bash(pnpm test:e2e)",
 			"Bash(pnpm build)",
+			"Bash(pnpm preflight)",
 			"Bash(git status:*)",
 			"Bash(git diff:*)",
 			"Bash(git log:*)",
@@ -24,9 +25,15 @@
 		]
 	},
 	"extraKnownMarketplaces": {
-		"svelte": { "source": { "source": "github", "repo": "sveltejs/ai-tools" } }
+		"svelte": { "source": { "source": "github", "repo": "sveltejs/ai-tools" } },
+		"impeccable": { "source": { "source": "github", "repo": "pbakaus/impeccable" } }
 	},
-	"enabledPlugins": { "svelte@svelte": true },
+	"enabledPlugins": {
+		"svelte@svelte": true,
+		"impeccable@impeccable": true,
+		"taste-skill@taste-skill": false,
+		"postman@claude-plugins-official": false
+	},
 	"hooks": {
 		"SessionStart": [
 			{

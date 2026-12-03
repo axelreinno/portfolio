@@ -22,7 +22,8 @@
 		"test:e2e": "playwright test",
 		"check": "astro check && eslint . && prettier --check . && vitest run",
 		"verify": "pnpm check && astro build && playwright test",
-		"prepare": "git config core.hooksPath .githooks"
+		"prepare": "git config core.hooksPath .githooks",
+		"preflight": "sh scripts/preflight.sh"
 	},
 	"dependencies": {
 		"@astrojs/sitemap": "^3.7.7",

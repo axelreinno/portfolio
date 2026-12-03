@@ -14,4 +14,13 @@ if [ -f docs/roadmap.json ]; then
 	echo "# Active roadmap item (docs/roadmap.json)"
 	jq -r '[.items[] | select(.status == "in_progress")] | if length == 0 then "None in progress: pick the next not_started item with the owner." else .[] | "- \(.id): \(.title)\n  done when: \(.done_when)\n  notes: \(.notes // "-")" end' docs/roadmap.json
 fi
+
+# Foundation check (CONTRIBUTING.md): silent when fine, so it only costs context when something is off.
+problems=$(sh scripts/preflight.sh --quiet 2>&1)
+if [ -n "$problems" ]; then
+	echo
+	echo "# Foundation problems (pnpm preflight), seen from this hook's shell"
+	echo "$problems"
+	echo "Node mismatch here usually means the Bash tool needs: . ~/.nvm/nvm.sh && nvm use"
+fi
 exit 0
