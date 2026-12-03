@@ -1,0 +1,42 @@
+---
+// Letters roll up on hover/focus of the surrounding link or button.
+// Split at build time and animated in CSS: no JavaScript ships for this.
+interface Props {
+	text: string;
+}
+const { text } = Astro.props;
+---
+
+<span class="sr-only">{text}</span>
+<span class="roll" aria-hidden="true">
+	{[...text].map((char, i) => (
+		<span style={`--i:${i}`}>{char === ' ' ? ' ' : char}</span>
+	))}
+</span>
+
+<style>
+	.roll {
+		display: inline-flex;
+		overflow: hidden;
+		line-height: 1.2;
+		vertical-align: bottom;
+	}
+
+	/* Each letter carries its own copy one line below (the text-shadow) and slides up to it. */
+	.roll > span {
+		display: inline-block;
+		text-shadow: 0 1.2em currentColor;
+		transition: translate 0.55s var(--ease-expo);
+		transition-delay: calc(var(--i) * 16ms);
+	}
+
+	:global(:is(a, button):is(:hover, :focus-visible)) .roll > span {
+		translate: 0 -1.2em;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.roll > span {
+			transition: none;
+		}
+	}
+</style>

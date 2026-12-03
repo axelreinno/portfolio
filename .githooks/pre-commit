@@ -1,0 +1,9 @@
+#!/bin/sh
+# Fast gate on every commit: types, lint, formatting, unit tests.
+# The full gate (build + browser tests) is `pnpm verify`.
+# Installed by `pnpm install` (the "prepare" script sets core.hooksPath).
+
+# Astro 7 needs the Node in .nvmrc; a git hook doesn't inherit `nvm use` from your shell.
+[ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm/nvm.sh" && nvm use --silent >/dev/null 2>&1
+
+exec pnpm check

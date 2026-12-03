@@ -1,0 +1,14 @@
+---
+import Section from '../molecules/Section.astro';
+import StepItem from '../molecules/StepItem.astro';
+import { approach } from '../../data/portfolio';
+---
+
+<!-- Static list for now; becomes the tabbed Svelte island in phase 4. -->
+<Section id="approach" eyebrow="03 / Approach">
+	<ol data-stagger class="grid">
+		{approach.map((step, i) => (
+			<StepItem index={i + 1} {...step} />
+		))}
+	</ol>
+</Section>

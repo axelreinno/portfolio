@@ -1,0 +1,66 @@
+{
+	"rules": {
+		"single_active": "At most one item is in_progress. Finish or park it before starting another.",
+		"evidence_before_passing": "status passing needs at least one evidence entry: a commit hash, a green `pnpm verify` with its date, a CI run URL, or a screenshot path. A claim is not evidence.",
+		"enforced_by": "docs/roadmap.test.ts (runs in pnpm check)"
+	},
+	"statuses": ["not_started", "in_progress", "blocked", "passing"],
+	"items": [
+		{
+			"id": "skeleton",
+			"title": "One-page skeleton: Header, Hero, Work, About, Approach, Contact, Footer with placeholder content",
+			"status": "passing",
+			"done_when": "Sections render from src/data/portfolio.ts; reveal + reduced motion + axe + SEO specs green.",
+			"evidence": ["pnpm verify green, 8/8 Playwright, 2026-12-03"]
+		},
+		{
+			"id": "agent-harness",
+			"title": "Agent harness: format/lint + verify hooks, ESLint boundaries, commitlint, skills, subagents, MCP, session handoff",
+			"status": "passing",
+			"done_when": "pnpm verify green; guard.sh and commitlint reject bad input; roadmap test enforces the rules above.",
+			"evidence": [
+				"pnpm verify green + Lighthouse budget pass, 2026-12-03",
+				"guard.sh: 11 allow/deny cases checked by hand, 2026-12-03",
+				"commitlint rejects 'bad message', 2026-12-03"
+			],
+			"notes": "Subagent frontmatter hooks not yet seen firing in a live session; check on first reviewer/test-writer run and log in docs/agent-log.md."
+		},
+		{
+			"id": "github-ci",
+			"title": "Repo on GitHub with CI, Claude review and branch protection",
+			"status": "in_progress",
+			"done_when": "A PR shows the CI 'verify' check and a Claude review comment; main rejects direct and force pushes; a red PR can't merge.",
+			"evidence": [],
+			"notes": "Workflows written (.github/workflows/). Needs: push, /install-github-app secret, branch protection (command in docs/handoff.md)."
+		},
+		{
+			"id": "deploy",
+			"title": "Cloudflare Pages deploy with preview per PR, real domain in astro.config.mjs `site`",
+			"status": "not_started",
+			"done_when": "main deploys to the real domain; every PR gets a preview URL; canonical/OG/sitemap use the real domain.",
+			"evidence": []
+		},
+		{
+			"id": "real-content",
+			"title": "Replace placeholders in src/data/portfolio.ts and Hero (name, role, city, projects, email, socials)",
+			"status": "not_started",
+			"done_when": "No 'Your Name', 'Project One', example.com or '#' links left; SEO spec still green.",
+			"evidence": [],
+			"notes": "Content comes from the owner, not the agent."
+		},
+		{
+			"id": "design-direction",
+			"title": "Visual and motion pass, miscstudio.nl as reference (techniques only, never its text/logo/images/identity)",
+			"status": "not_started",
+			"done_when": "Desktop + 390px screenshots approved by the owner; Lighthouse budget and reduced-motion specs still green.",
+			"evidence": []
+		},
+		{
+			"id": "approach-tabs",
+			"title": "Approach section becomes a tabbed Svelte island",
+			"status": "not_started",
+			"done_when": "Tabs work by keyboard (arrow keys, roving tabindex), all content readable with JS off; Playwright covers both.",
+			"evidence": []
+		}
+	]
+}

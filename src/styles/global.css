@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+/* Design tokens → Tailwind utilities: bg-bg, text-muted, border-line, px-pad, ease-expo, font-serif… */
+@theme inline {
+	--font-sans: var(--font-satoshi);
+	--font-serif: var(--font-cormorant);
+}
+
+@theme {
+	--color-bg: #f3f1ec;
+	--color-fg: #111110;
+	--color-muted: #6d6a64;
+	--color-line: rgb(17 17 16 / 0.12);
+	--spacing-pad: clamp(1.25rem, 4vw, 3rem);
+	--ease-expo: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+@layer base {
+	body {
+		@apply bg-bg font-sans text-[1.0625rem] leading-normal text-fg antialiased;
+	}
+
+	h1,
+	h2,
+	h3,
+	p {
+		@apply font-medium;
+	}
+
+	em {
+		@apply font-serif font-normal;
+	}
+}
+
+/* Hidden until GSAP reveals it; .motion is only set when motion is allowed (see Layout <head>). */
+.motion :is([data-reveal], [data-stagger] > *) {
+	visibility: hidden;
+}

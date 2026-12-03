@@ -1,0 +1,13 @@
+---
+import Section from '../molecules/Section.astro';
+import Heading from '../atoms/Heading.astro';
+import Button from '../atoms/Button.astro';
+import { site } from '../../data/portfolio';
+---
+
+<Section id="contact" class="flex flex-col gap-10">
+	<Heading data-reveal>
+		Have something <em>in mind?</em>
+	</Heading>
+	<Button href={`mailto:${site.email}`} text={site.email} data-reveal />
+</Section>

@@ -1,0 +1,9 @@
+dist/
+.astro/
+.impeccable/
+pnpm-lock.yaml
+playwright-report/
+test-results/
+.lighthouseci/
+# Vendored from greensock/gsap-skills; kept byte-identical to upstream.
+.claude/skills/gsap-*/

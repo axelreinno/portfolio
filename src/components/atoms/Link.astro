@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import RollText from './RollText.astro';
+
+interface Props extends HTMLAttributes<'a'> {
+	text: string;
+}
+const { text, ...rest } = Astro.props;
+---
+
+<a {...rest}>
+	<RollText text={text} />
+</a>

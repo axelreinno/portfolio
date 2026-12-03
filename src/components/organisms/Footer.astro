@@ -1,0 +1,11 @@
+---
+import Nav from '../molecules/Nav.astro';
+import { site, socials } from '../../data/portfolio';
+---
+
+<footer class="flex justify-between border-t border-line px-pad py-8 text-sm text-muted">
+	<span>
+		© {new Date().getFullYear()} {site.name}
+	</span>
+	<Nav label="Social" links={socials} />
+</footer>

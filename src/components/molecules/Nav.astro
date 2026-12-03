@@ -1,0 +1,15 @@
+---
+import Link from '../atoms/Link.astro';
+
+interface Props {
+	label: string;
+	links: { label: string; href: string }[];
+}
+const { label, links } = Astro.props;
+---
+
+<nav aria-label={label} class="flex gap-[clamp(0.875rem,2vw,1.5rem)]">
+	{links.map((l) => (
+		<Link href={l.href} text={l.label} />
+	))}
+</nav>

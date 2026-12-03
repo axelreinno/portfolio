@@ -22,3 +22,14 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# test output
+playwright-report/
+test-results/
+
+# Claude Code: local settings and the verify hook's last-green stamp
+.claude/settings.local.json
+.claude/.verify-stamp
+
+# Lighthouse CI reports
+.lighthouseci/

@@ -1,0 +1,15 @@
+---
+import Section from '../molecules/Section.astro';
+import ProjectCard from '../molecules/ProjectCard.astro';
+import { projects } from '../../data/portfolio';
+---
+
+<Section id="work" eyebrow="01 / Selected work">
+	<ul data-stagger class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,26rem),1fr))] gap-x-pad gap-y-12">
+		{projects.map((p) => (
+			<li>
+				<ProjectCard {...p} />
+			</li>
+		))}
+	</ul>
+</Section>

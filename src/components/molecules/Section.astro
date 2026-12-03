@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '../../lib/utils';
+import Eyebrow from '../atoms/Eyebrow.astro';
+
+interface Props extends HTMLAttributes<'section'> {
+	eyebrow?: string;
+}
+const { eyebrow, class: className, ...rest } = Astro.props;
+---
+
+<section class={cn('border-t border-line px-pad py-[clamp(5rem,14vw,11rem)]', className)} {...rest}>
+	{eyebrow && <Eyebrow data-reveal>{eyebrow}</Eyebrow>}
+	<slot />
+</section>

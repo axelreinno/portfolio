@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cva, type VariantProps } from 'class-variance-authority';
+import { cn } from '../../lib/utils';
+import RollText from './RollText.astro';
+
+const button = cva('self-start rounded-full px-[1.4rem] py-[0.9rem] transition-colors duration-300', {
+	variants: {
+		variant: {
+			solid: 'bg-fg text-bg',
+			outline: 'border border-fg text-fg hover:bg-fg hover:text-bg',
+		},
+	},
+	defaultVariants: { variant: 'solid' },
+});
+
+interface Props extends HTMLAttributes<'a'>, VariantProps<typeof button> {
+	text: string;
+}
+const { text, variant, class: className, ...rest } = Astro.props;
+---
+
+<a class={cn(button({ variant }), className)} {...rest}>
+	<RollText text={text} />
+</a>

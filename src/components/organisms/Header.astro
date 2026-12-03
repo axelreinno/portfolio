@@ -1,0 +1,12 @@
+---
+import Nav from '../molecules/Nav.astro';
+import { site, nav } from '../../data/portfolio';
+---
+
+<!-- difference blend keeps the header readable over any section without a background. -->
+<header class="fixed inset-x-0 top-0 z-10 flex items-center justify-between gap-4 px-pad py-5 text-white mix-blend-difference">
+	<a href="#top" class="font-bold whitespace-nowrap">
+		{site.name}
+	</a>
+	<Nav label="Main" links={nav} />
+</header>

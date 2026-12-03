@@ -1,0 +1,19 @@
+---
+interface Props {
+	title: string;
+	tags: string[];
+	year: number;
+	href: string;
+}
+const { title, tags, year, href } = Astro.props;
+---
+
+<a href={href} class="group block">
+	<!-- Media placeholder: becomes an image/video, then the WebGL hover effect in phase 5. -->
+	<div class="aspect-[4/3] rounded-lg bg-linear-135 from-fg/10 to-fg/25 transition-[scale] duration-800 ease-expo group-hover:scale-[0.97]"></div>
+	<div class="mt-4 flex justify-between">
+		<h3 class="text-xl">{title}</h3>
+		<span class="text-muted">{year}</span>
+	</div>
+	<p class="text-muted">{tags.join(' · ')}</p>
+</a>

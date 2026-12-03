@@ -1,11 +1,23 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Header from '../components/organisms/Header.astro';
+import Hero from '../components/organisms/Hero.astro';
+import Work from '../components/organisms/Work.astro';
+import About from '../components/organisms/About.astro';
+import Approach from '../components/organisms/Approach.astro';
+import Contact from '../components/organisms/Contact.astro';
+import Footer from '../components/organisms/Footer.astro';
+import { site } from '../data/portfolio';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title={`${site.name} — ${site.role}`}>
+	<Header />
+	<main id="top">
+		<Hero />
+		<Work />
+		<About />
+		<Approach />
+		<Contact />
+	</main>
+	<Footer />
 </Layout>
