@@ -7,3 +7,4 @@ test-results/
 .lighthouseci/
 # Vendored from greensock/gsap-skills; kept byte-identical to upstream.
 .claude/skills/gsap-*/
+.wrangler/
