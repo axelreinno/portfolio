@@ -28,15 +28,19 @@
 		{
 			"id": "github-ci",
 			"title": "Repo on GitHub with CI, Claude review and branch protection",
-			"status": "in_progress",
+			"status": "passing",
 			"done_when": "A PR shows the CI 'verify' check and a Claude review comment; main rejects direct and force pushes; a red PR can't merge.",
-			"evidence": [],
-			"notes": "Workflows written (.github/workflows/). Needs: push, /install-github-app secret, branch protection (command in docs/handoff.md)."
+			"evidence": [
+				"CI green on main: run 47155916547 (c442069)",
+				"https://github.com/axelreinno/portfolio/pull/1 — planted 2nd h1: verify red, merge BLOCKED, Claude review issue: + verdict fix issues first (2026-12-03 WIB)",
+				"Branch protection on main: verify required + strict, PR required, enforce_admins, no force-push"
+			],
+			"notes": "Repo made public so Free plan allows protection."
 		},
 		{
 			"id": "deploy",
 			"title": "Cloudflare Pages deploy with preview per PR, real domain in astro.config.mjs `site`",
-			"status": "not_started",
+			"status": "in_progress",
 			"done_when": "main deploys to the real domain; every PR gets a preview URL; canonical/OG/sitemap use the real domain.",
 			"evidence": []
 		},

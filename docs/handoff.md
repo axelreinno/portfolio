@@ -2,36 +2,31 @@
 
 Snapshot for the next session. **Overwrite** at the end of every session that changed something (history lives in git and `docs/agent-log.md`). Loaded automatically at session start by `.claude/hooks/session-start.sh`.
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
 ## Verified now
 
-- `pnpm verify` green (types, lint, format, unit incl. roadmap rules, build, 8 Playwright specs) and Lighthouse budget passes locally — 2026-12-03.
-- Branch `main`, one commit (Astro init). All harness work is **uncommitted**.
-- Harness in place: format/lint + verify hooks, ESLint atomic/motion/hex rules, commitlint, `.mcp.json` (astro-docs, playwright), Svelte plugin, skills (`new-section`, `add-animation`, `fix-failing-test`, gsap-\*), subagents (`reviewer`, `test-writer`), CI + Claude review workflows, roadmap + rubric.
+- Repo `github.com/axelreinno/portfolio` is **public**; `main` at `c442069`, CI green (run 47155916547).
+- `main` is protected: PR required, `verify` check required and up to date, applies to admins, no force-push or deletion. Direct pushes are rejected, so every change goes through a PR.
+- The gate works end to end. Test PR #1 planted a second `<h1>`: pre-commit passed it (no Playwright locally), CI `verify` failed on `tests/seo.spec.ts:24`, merge was blocked, and the Claude review flagged it as `issue:` at `About.astro:6` with `verdict: fix issues first`. PR closed unmerged.
+- Commits in this repo use a repo-local `user.email` (a personal address, not the global work one). Keep it that way.
+- Harness: format/lint + verify hooks, ESLint atomic/motion/hex rules, commitlint, MCP (astro-docs, playwright), Svelte plugin, skills, `reviewer`/`test-writer` subagents, CI + Lighthouse + Claude review, roadmap rules, rubric.
+- `CLAUDE_CODE_OAUTH_TOKEN` rotated after a leak: all sessions logged out at claude.ai (old token rejected, review run 47159650634 failed with $0 usage), new secret set 2026-12-03T17:20Z, same run re-run green.
 
 ## Broken or unverified
 
 - Subagent frontmatter hooks (`guard.sh`) not yet seen firing in a live session; the script itself was checked by hand.
-- `.github/workflows/*` never ran: no GitHub remote yet.
 - MCP servers and the Svelte plugin need approval on first start; not yet exercised.
 - Content is placeholder (`src/data/portfolio.ts`, Hero copy); `site` in `astro.config.mjs` is `https://example.com`.
 
 ## Next best step
 
-Roadmap item `github-ci`:
+Roadmap item `deploy` (Cloudflare Pages):
 
-1. Commit the harness (`chore: add agent harness` — commit-msg hook checks the format), create the GitHub repo, push `main`.
-2. In Claude Code: `/install-github-app` (creates the `CLAUDE_CODE_OAUTH_TOKEN` secret).
-3. Protect `main` (needs `gh auth login`; replace OWNER/REPO):
-   ```sh
-   gh api -X PUT repos/OWNER/REPO/branches/main/protection --input - <<'EOF'
-   { "required_status_checks": { "strict": true, "contexts": ["verify"] },
-     "enforce_admins": true, "required_pull_request_reviews": { "required_approving_review_count": 0 },
-     "restrictions": null, "allow_force_pushes": false, "allow_deletions": false }
-   EOF
-   ```
-4. Open a test PR with a deliberate bug (e.g. a second `<h1>`): CI must go red, merge must be blocked, Claude review should flag it. Then mark `github-ci` passing with the PR URL as evidence.
+1. Owner: Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → `axelreinno/portfolio`. Framework preset Astro, build command `pnpm build`, output `dist`. Node comes from `.nvmrc`, pnpm from `packageManager`.
+2. Owner decides the domain (custom domain, or `<project>.pages.dev` for now).
+3. Agent: set `site` in `astro.config.mjs` to that URL in a PR; CI + SEO spec must stay green.
+4. Success check: `main` serves at the domain; a PR gets a preview URL comment from Cloudflare; view-source shows the real domain in canonical/OG; `/sitemap-index.xml` and `/robots.txt` use it. Record the URLs as evidence.
 
 ## Commands
 
@@ -40,4 +35,5 @@ nvm use && pnpm install && pnpm exec playwright install chromium   # fresh clone
 astro dev --background        # dev server (stop: astro dev stop)
 pnpm verify                   # full gate (also runs on Stop and in CI)
 pnpm dlx @lhci/cli@0.16.1 autorun   # Lighthouse budget, after pnpm build
+gh pr checks <n> --watch      # wait for CI on a PR
 ```
