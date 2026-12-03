@@ -34,6 +34,8 @@ test('unknown URLs get the 404 page with a 404 status', async ({ page }) => {
 	await expect(page.locator('h1')).toHaveCount(1);
 	await expect(page.locator('h1')).toBeVisible();
 	await expect(page.locator('main a[href="/"]')).toBeVisible();
+	await expect(page.locator('head meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+	await expect(page.locator('head link[rel="canonical"]')).toHaveCount(0);
 });
 
 test('robots.txt points at the sitemap, and the sitemap lists the home page', async ({ request }) => {
