@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NotFound from '../components/organisms/NotFound.astro';
+import Footer from '../components/organisms/Footer.astro';
+import { site } from '../data/portfolio';
+---
+
+<Layout
+	title={`Page not found — ${site.name}`}
+	description="The page you were looking for doesn't exist or has moved. Head back to the home page."
+>
+	<NotFound />
+	<Footer />
+</Layout>

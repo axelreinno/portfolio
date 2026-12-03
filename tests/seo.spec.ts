@@ -28,6 +28,14 @@ test('home page has complete metadata', async ({ page }) => {
 	expect(jsonLd.name).toBeTruthy();
 });
 
+test('unknown URLs get the 404 page with a 404 status', async ({ page }) => {
+	const response = await page.goto('/does-not-exist');
+	expect(response?.status()).toBe(404);
+	await expect(page.locator('h1')).toHaveCount(1);
+	await expect(page.locator('h1')).toBeVisible();
+	await expect(page.locator('main a[href="/"]')).toBeVisible();
+});
+
 test('robots.txt points at the sitemap, and the sitemap lists the home page', async ({ request }) => {
 	const robots = await (await request.get('/robots.txt')).text();
 	expect(robots).toMatch(/^Sitemap: https:\/\/.+\/sitemap-index\.xml$/m);
@@ -36,4 +44,5 @@ test('robots.txt points at the sitemap, and the sitemap lists the home page', as
 	expect(index.ok()).toBe(true);
 	const sitemap = await (await request.get('/sitemap-0.xml')).text();
 	expect(sitemap).toContain('<loc>');
+	expect(sitemap).not.toContain('404');
 });
