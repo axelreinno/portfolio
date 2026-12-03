@@ -9,7 +9,7 @@ Last updated: 2026-12-04
 - Repo `github.com/axelreinno/portfolio` is **public**; `main` at `c442069`, CI green (run 47155916547).
 - `main` is protected: PR required, `verify` check required and up to date, applies to admins, no force-push or deletion. Direct pushes are rejected, so every change goes through a PR.
 - The gate works end to end. Test PR #1 planted a second `<h1>`: pre-commit passed it (no Playwright locally), CI `verify` failed on `tests/seo.spec.ts:24`, merge was blocked, and the Claude review flagged it as `issue:` at `About.astro:6` with `verdict: fix issues first`. PR closed unmerged.
-- Commits in this repo use `axellreinno@gmail.com` (repo-local `git config user.email`; the global config is the work email, keep it out of this repo).
+- Commits in this repo use a repo-local `user.email` (a personal address, not the global work one). Keep it that way.
 - Harness: format/lint + verify hooks, ESLint atomic/motion/hex rules, commitlint, MCP (astro-docs, playwright), Svelte plugin, skills, `reviewer`/`test-writer` subagents, CI + Lighthouse + Claude review, roadmap rules, rubric.
 
 ## Broken or unverified
@@ -23,6 +23,7 @@ Last updated: 2026-12-04
 
 Roadmap item `deploy` (Cloudflare Pages):
 
+0. Blocker first: owner confirms the leaked OAuth token was rotated and the old one deleted (see above).
 1. Owner: Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → `axelreinno/portfolio`. Framework preset Astro, build command `pnpm build`, output `dist`. Node comes from `.nvmrc`, pnpm from `packageManager`.
 2. Owner decides the domain (custom domain, or `<project>.pages.dev` for now).
 3. Agent: set `site` in `astro.config.mjs` to that URL in a PR; CI + SEO spec must stay green.

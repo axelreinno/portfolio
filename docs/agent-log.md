@@ -4,7 +4,7 @@ Mistakes and surprises from working with coding agents on this repo. Each entry 
 
 Format: date · what happened · fix · where it now lives.
 
-## 2026-12-04 (GitHub + CI)
+## 2026-12-03 (GitHub + CI, late evening)
 
 - **Plan assumed branch protection works on a private repo.** GitHub Free only protects public repos (API 403). → Repo made public; checked by calling the API, not by assuming.
 - **Work email in commits.** Global `~/.gitconfig` held the work address; the public history would have exposed it, including as _committer_ of the Astro bot's root commit. → Repo-local `user.email`, history rewritten once before anyone cloned. Check `git log --format='%ae %ce'` before making a repo public.
