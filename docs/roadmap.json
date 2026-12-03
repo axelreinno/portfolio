@@ -39,10 +39,16 @@
 		},
 		{
 			"id": "deploy",
-			"title": "Cloudflare Pages deploy with preview per PR, real domain in astro.config.mjs `site`",
-			"status": "in_progress",
+			"title": "Cloudflare Workers (static assets) deploy with preview per PR, real domain in astro.config.mjs `site`",
+			"status": "passing",
 			"done_when": "main deploys to the real domain; every PR gets a preview URL; canonical/OG/sitemap use the real domain.",
-			"evidence": []
+			"evidence": [
+				"PR #3 merged (b471c6e); Workers Builds on main: success",
+				"2026-12-04 curl https://portfolio.axellreinno.workers.dev/ → 200, /does-not-exist → 404 with noindex 404 page",
+				"canonical, og:url, robots.txt Sitemap and sitemap-0.xml <loc> all use https://portfolio.axellreinno.workers.dev",
+				"Branch preview https://ci-cloudflare-workers-portfolio.axellreinno.workers.dev/ → 200 (Workers Builds preview check passed on PR #3)"
+			],
+			"notes": "Domain is workers.dev until the owner adds a custom one; then change `site` and the Cloudflare route. Preview URL pattern: <branch>-portfolio.axellreinno.workers.dev (not posted on the PR, only the dashboard link)."
 		},
 		{
 			"id": "real-content",
