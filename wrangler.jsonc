@@ -1,0 +1,11 @@
+// Cloudflare Workers, static assets only: no adapter, no server code. Workers Builds runs
+// `pnpm run build`, then `npx wrangler deploy` uploads dist/ as-is.
+// Without this file wrangler "auto-configures" the project (adds @astrojs/cloudflare + deps).
+// Non-production branches (PRs) run `npx wrangler preview`, which requires a `previews` block.
+{
+	"name": "portfolio",
+	"compatibility_date": "2026-12-03",
+	// Unknown URLs get dist/404.html (src/pages/404.astro) with status 404.
+	"assets": { "directory": "./dist", "not_found_handling": "404-page" },
+	"previews": {},
+}

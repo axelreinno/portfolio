@@ -33,3 +33,6 @@ test-results/
 
 # Lighthouse CI reports
 .lighthouseci/
+
+# Wrangler local state
+.wrangler/

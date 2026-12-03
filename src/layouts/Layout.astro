@@ -7,8 +7,10 @@ import { site } from '../data/portfolio';
 interface Props {
 	title: string;
 	description?: string;
+	/** Keep the page out of search results (e.g. 404); it then has no canonical URL either. */
+	noindex?: boolean;
 }
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const person = {
 	'@context': 'https://schema.org',
@@ -30,7 +32,7 @@ const person = {
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<link rel="canonical" href={canonical} />
+		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content={site.name} />
@@ -78,7 +80,12 @@ const person = {
 
 		const from = { y: 48, autoAlpha: 0 };
 		const to = { y: 0, autoAlpha: 1, duration: 1.1, ease: 'power3.out' };
-		const at = (trigger: Element) => ({ trigger, start: 'top 88%' });
+		// Anything already on screen at load reveals now; below the fold it waits until 88% of the viewport,
+		// so content at the very bottom of the first screen (e.g. a CTA) is never stuck hidden.
+		const at = (trigger: Element) => ({
+			trigger,
+			start: trigger.getBoundingClientRect().top < innerHeight ? 'top bottom' : 'top 88%',
+		});
 
 		// data-reveal: the element rises in. data-stagger: its children rise in, one after another.
 		gsap.utils

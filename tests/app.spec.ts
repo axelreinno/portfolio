@@ -23,6 +23,8 @@ test('smooth scroll is on and content reveals on scroll', async ({ page }) => {
 
 	// Hero is in view, so it reveals straight away; the work grid waits below the fold.
 	await expect.poll(() => visibility(page, 'main h1 > span')).toBe('visible');
+	// The CTA at the bottom of the first screen must not wait for a scroll.
+	await expect.poll(() => visibility(page, 'main a[href="#contact"]')).toBe('visible');
 	expect(await visibility(page, '#work li')).toBe('hidden');
 
 	await page.mouse.move(600, 400);

@@ -7,8 +7,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-	// TODO: your real domain. Canonical URLs, Open Graph, sitemap and robots.txt all derive from it.
-	site: 'https://example.com',
+	// Canonical URLs, Open Graph, sitemap and robots.txt all derive from it. Change when a custom domain is added.
+	site: 'https://portfolio.axellreinno.workers.dev',
 	integrations: [svelte(), sitemap()],
 	vite: { plugins: [tailwindcss()] },
 	// Self-hosted at build time, with metric-matched fallbacks. Mapped to Tailwind's font-sans/font-serif in global.css.
