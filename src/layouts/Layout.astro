@@ -78,7 +78,12 @@ const person = {
 
 		const from = { y: 48, autoAlpha: 0 };
 		const to = { y: 0, autoAlpha: 1, duration: 1.1, ease: 'power3.out' };
-		const at = (trigger: Element) => ({ trigger, start: 'top 88%' });
+		// Anything already on screen at load reveals now; below the fold it waits until 88% of the viewport,
+		// so content at the very bottom of the first screen (e.g. a CTA) is never stuck hidden.
+		const at = (trigger: Element) => ({
+			trigger,
+			start: trigger.getBoundingClientRect().top < innerHeight ? 'top bottom' : 'top 88%',
+		});
 
 		// data-reveal: the element rises in. data-stagger: its children rise in, one after another.
 		gsap.utils
