@@ -12,6 +12,7 @@ Format: date · what happened · fix · where it now lives.
 - **`/install-github-app` didn't finish**: no secret, app not granted to the repo. The workflow failed with "Claude Code is not installed on this repository". → Verify with `gh secret list` and the action log; don't trust the installer's success.
 - **Secret leaked through the IDE selection.** The token, left selected in an untitled editor tab, was sent into the chat context. → Paste secrets only into hidden prompts (`gh secret set`); never leave them selected in the editor.
 - **Pre-commit passed a real bug** (second `<h1>`): the fast local gate has no Playwright. CI caught it. That's the design, not a gap.
+- **Secret "set" but not changed.** After rotation the review still failed (2 s, $0 usage = rejected token): `gh secret list` showed the old timestamp, so the new token had gone elsewhere. → After `gh secret set`, check the timestamp changed; pass `-R owner/repo` explicitly.
 
 ## 2026-12-03 (harness setup)
 
