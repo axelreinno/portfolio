@@ -51,12 +51,23 @@
 			"notes": "Domain is workers.dev until the owner adds a custom one; then change `site` and the Cloudflare route. Preview URL pattern: <branch>-portfolio.axellreinno.workers.dev (not posted on the PR, only the dashboard link)."
 		},
 		{
+			"id": "harness-hardening",
+			"title": "Harness hardening: the steps in docs/plans/harness-hardening.md",
+			"status": "in_progress",
+			"done_when": "Every step success check in docs/plans/harness-hardening.md passes and is recorded here as evidence.",
+			"evidence": [
+				"Step 1, 2026-12-06: gh api repos/axelreinno/portfolio --jq .security_and_analysis → secret_scanning and secret_scanning_push_protection enabled",
+				"Step 2, 2026-12-06: gh api repos/axelreinno/portfolio/branches/main/protection/required_status_checks → contexts [verify, Workers Builds: portfolio], strict true"
+			],
+			"notes": "Steps 1–2 done (repo settings). Next: PR A (steps 3–6 + 9). Runs alongside real-content, which waits on the owner."
+		},
+		{
 			"id": "real-content",
 			"title": "Replace placeholders in src/data/portfolio.ts and Hero (name, role, city, projects, email, socials)",
-			"status": "not_started",
+			"status": "blocked",
 			"done_when": "No 'Your Name', 'Project One', example.com or '#' links left; SEO spec still green.",
 			"evidence": [],
-			"notes": "Content comes from the owner, not the agent."
+			"notes": "Blocked on the owner: name, role, city, 3–6 projects (title, year, tags, link, image), email, socials. Content comes from the owner, not the agent."
 		},
 		{
 			"id": "design-direction",
