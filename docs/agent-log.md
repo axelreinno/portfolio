@@ -4,6 +4,14 @@ Mistakes and surprises from working with coding agents on this repo. Each entry 
 
 Format: date · what happened · fix · where it now lives.
 
+## 2026-12-04 (Cloudflare deploy)
+
+- **Told the owner to create a Cloudflare _Pages_ project; the dashboard made a _Worker_.** Its deploy step (`npx wrangler deploy`) found no wrangler config, tried to auto-add `@astrojs/cloudflare`, and pnpm's supply-chain policy blocked the new build scripts (`ERR_PNPM_IGNORED_BUILDS`). → `wrangler.jsonc` with static assets only, checked with `wrangler deploy --dry-run`.
+- **Branch builds run a different command** (`npx wrangler preview`), which needs a `previews` block. A dry run of `deploy` doesn't cover it. Only the Cloudflare log showed this, and GitHub's check had no log. → `"previews": {}`; ask the owner for the build log instead of guessing.
+- **A new test found a real motion bug.** `data-reveal` started at `top 88%`, so anything on the first screen but below that line (the hero CTA, the 404 button) stayed hidden until a scroll. → `at()` in `Layout.astro` reveals on-screen elements at load; the hero CTA is asserted in `tests/app.spec.ts`.
+- **`noindex` on 404 failed the Lighthouse SEO budget**, because `staticDistDir` audits every HTML file. → `collect.url` limited to `index.html`; add indexable pages there as they appear.
+- **The Claude review flagged the right hostname as a typo** (`axellreinno` vs GitHub `axelreinno`). → Checked with DNS/curl before changing anything. Review findings are claims too.
+
 ## 2026-12-03 (GitHub + CI, late evening)
 
 - **Plan assumed branch protection works on a private repo.** GitHub Free only protects public repos (API 403). → Repo made public; checked by calling the API, not by assuming.

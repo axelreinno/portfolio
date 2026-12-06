@@ -6,27 +6,28 @@ Last updated: 2026-12-04
 
 ## Verified now
 
-- Repo `github.com/axelreinno/portfolio` is **public**; `main` at `c442069`, CI green (run 47155916547).
-- `main` is protected: PR required, `verify` check required and up to date, applies to admins, no force-push or deletion. Direct pushes are rejected, so every change goes through a PR.
-- The gate works end to end. Test PR #1 planted a second `<h1>`: pre-commit passed it (no Playwright locally), CI `verify` failed on `tests/seo.spec.ts:24`, merge was blocked, and the Claude review flagged it as `issue:` at `About.astro:6` with `verdict: fix issues first`. PR closed unmerged.
-- Commits in this repo use a repo-local `user.email` (a personal address, not the global work one). Keep it that way.
-- Harness: format/lint + verify hooks, ESLint atomic/motion/hex rules, commitlint, MCP (astro-docs, playwright), Svelte plugin, skills, `reviewer`/`test-writer` subagents, CI + Lighthouse + Claude review, roadmap rules, rubric.
-- `CLAUDE_CODE_OAUTH_TOKEN` rotated after a leak: all sessions logged out at claude.ai (old token rejected, review run 47159650634 failed with $0 usage), new secret set 2026-12-03T17:20Z, same run re-run green.
+- **Live**: https://portfolio.axellreinno.workers.dev/ (Cloudflare Workers, static assets from `dist/`, config in `wrangler.jsonc`). Every push to `main` deploys; every other branch gets a preview at `https://<branch>-portfolio.axellreinno.workers.dev/`, shown as the `Workers Builds: portfolio` check on the PR. Checked with curl on 2026-12-04: home 200; unknown URL 404 with the `noindex` 404 page; canonical, OG, robots.txt and sitemap use the live URL.
+- Repo `github.com/axelreinno/portfolio` is public, `main` at `b471c6e` (PR #3). `main` is protected: PR required, `verify` check required and up to date, applies to admins, no force-push or deletion.
+- The gate works end to end (test PR #1: CI red, merge blocked, Claude review flagged it).
+- CI on each PR: commitlint, `pnpm verify` (9 Playwright specs incl. 404 + first-screen CTA reveal), Lighthouse budget on `index.html`, Claude review.
+- Commits use a repo-local personal `user.email`; keep the global work address out of this repo.
+- Harness: format/lint + verify hooks, ESLint atomic/motion/hex rules, commitlint, MCP (astro-docs, playwright), Svelte plugin, skills, `reviewer`/`test-writer` subagents, roadmap rules, rubric.
 
 ## Broken or unverified
 
 - Subagent frontmatter hooks (`guard.sh`) not yet seen firing in a live session; the script itself was checked by hand.
 - MCP servers and the Svelte plugin need approval on first start; not yet exercised.
-- Content is placeholder (`src/data/portfolio.ts`, Hero copy); `site` in `astro.config.mjs` is `https://example.com`.
+- Content is placeholder: `src/data/portfolio.ts` and the Hero copy ("Your Name", "[City]", `#` socials).
+- Cloudflare doesn't post the preview URL on the PR; it comes from the pattern above.
 
 ## Next best step
 
-Roadmap item `deploy` (Cloudflare Pages):
+Roadmap item `real-content`. It is blocked on the owner, who has to provide the name, role, city, 3–6 projects (title, year, tags, link, image), email and socials.
 
-1. Owner: Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → `axelreinno/portfolio`. Framework preset Astro, build command `pnpm build`, output `dist`. Node comes from `.nvmrc`, pnpm from `packageManager`.
-2. Owner decides the domain (custom domain, or `<project>.pages.dev` for now).
-3. Agent: set `site` in `astro.config.mjs` to that URL in a PR; CI + SEO spec must stay green.
-4. Success check: `main` serves at the domain; a PR gets a preview URL comment from Cloudflare; view-source shows the real domain in canonical/OG; `/sitemap-index.xml` and `/robots.txt` use it. Record the URLs as evidence.
+1. Put everything in `src/data/portfolio.ts`, and the Hero copy in `organisms/Hero.astro`.
+2. Success check: `grep -rnE "Your Name|Project One|example\.com|\[City\]|href: '#'" src` returns nothing; `pnpm verify` green; preview URL screenshot looks right.
+
+If content isn't ready, `design-direction` (miscstudio.nl techniques only) can go first.
 
 ## Commands
 
@@ -35,5 +36,6 @@ nvm use && pnpm install && pnpm exec playwright install chromium   # fresh clone
 astro dev --background        # dev server (stop: astro dev stop)
 pnpm verify                   # full gate (also runs on Stop and in CI)
 pnpm dlx @lhci/cli@0.16.1 autorun   # Lighthouse budget, after pnpm build
+pnpm dlx wrangler@4.170.0 deploy --dry-run   # check wrangler.jsonc, after pnpm build
 gh pr checks <n> --watch      # wait for CI on a PR
 ```
